@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roopa Enterprises</title>
+
+<style>
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+html{ scroll-behavior:smooth; }
+
+/* ===== COLORS ===== */
+:root{
+  --primary:#6b8e23;
+  --light:white;
+}
+
+/* ===== HEADER ===== */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:12px 30px;
+  background:#6b8e23;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+.logo-area{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.logo-area img{
+  height:40px;
+}
+.logo-text{
+  font-size:18px;
+  font-weight:600;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  gap:30px;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+}
+nav a:hover{ color: black; }
+
+/* HAMBURGER */
+.hamburger{
+  display:none;
+  flex-direction:column;
+  cursor:pointer;
+}
+.hamburger span{
+  height:3px;
+  width:25px;
+  background:white;
+  margin:4px 0;
+  transition:.4s;
+}
+
+/* MOBILE NAV */
+@media(max-width:768px){
+  nav{
+    position:absolute;
+    top:65px;
+    left:0;
+    width:100%;
+    background:var(--primary);
+    flex-direction:column;
+    align-items:center;
+    max-height:0;
+    overflow:hidden;
+    transition:.5s;
+  }
+  nav.active{ max-height:300px; }
+  .hamburger{ display:flex; }
+}
+
+/* HAMBURGER ANIMATION */
+.hamburger.active span:nth-child(1){
+  transform:rotate(45deg) translate(5px,5px);
+}
+.hamburger.active span:nth-child(2){ opacity:0; }
+.hamburger.active span:nth-child(3){
+  transform:rotate(-45deg) translate(6px,-6px);
+}
+
+/* ===== HERO (NO OVERLAY) ===== */
+.hero{
+ 
+  height:100vh;
+  margin-top: 65px;
+  background:url('Assets/hero image1.png') center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#FFFFFF;
+}
+
+.hero-content{
+  animation:fadeUp 1.2s ease;
+}
+
+.hero-content img{
+
+  width:140px;
+  margin-bottom:20px;
+  
+}
+
+.hero h1{
+  font-size:52px;
+  text-shadow:0 4px 10px rgba(0,0,0,0.6);
+}
+.hero p{
+  margin-top:15px;
+  font-size:20px;
+  text-shadow:0 3px 8px rgba(0,0,0,0.6);
+}
+
+/* ===== SECTIONS ===== */
+section{
+  padding:90px 40px;
+}
+.section-title{
+  text-align:center;
+  margin-bottom:50px;
+}
+.section-title h2{
+  font-size:32px;
+  color:var(--primary);
+}
+
+/* ===== ABOUT ===== */
+.about{
+  
+  max-width:900px;
+  margin:auto;
+  text-align:center;
+  font-size: medium;
+  font-style: inherit;
+}
+.mybutton {
+   background-color: #6b8e23; /* Green */
+   border-radius: 15px;
+   color: white;
+   padding: 15px 32px;
+   text-align: center;
+   text-decoration: none;
+   display:-ms-inline-flexbox;
+   font-size: 16px;
+   cursor: pointer;
+   margin-top: 20px;
+}
+
+/* ===== PRODUCT SLIDER ===== */
+.product-slider{
+  background:white;
+  text-align:center;
+}
+.slider{
+  position:relative;
+  overflow:hidden;
+  max-width:900px;
+  margin:auto;
+}
+.slides{
+  display:flex;
+  transition:.6s ease;
+}
+.slide{
+  min-width:100%;
+  cursor:pointer;
+}
+.slide img{
+  width:350px;
+  height: 250px;
+  
+  border-radius:15px;
+}
+.nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:var(--primary);
+  color:white;
+  border:none;
+  font-size:22px;
+  padding:10px 15px;
+  cursor:pointer;
+}
+.prev{ left:10px; }
+.next{ right:10px; }
+
+
+
+/* ===== CONTACT ===== */
+.contact{
+  background:var(--light);
+  text-align:center;
+}
+.contact a{
+  display:block;
+  margin:10px;
+  text-decoration:none;
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal{
+  opacity:0;
+  transform:translateY(50px);
+  transition:1s;
+}
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{
+  from{ transform:translateY(40px); opacity:0; }
+  to{ transform:translateY(0); opacity:1; }
+}
+@keyframes zoom{
+  from{ transform:scale(.6); opacity:0; }
+  to{ transform:scale(1); opacity:1; }
+}
+
+/* ===== CLIENTS ===== */
+.clients{
+  padding:80px 40px;
+  background:white;
+  text-align:center;
+}
+
+.clients h2{
+  font-size:32px;
+  color:#6b8e23;
+  margin-bottom:40px;
+
+}
+
+.client-slider{
+  overflow:hidden;
+  width:100%;
+}
+
+.client-track{
+  display:flex;
+  width:max-content;
+  gap:60px;
+  animation:scroll 25s linear infinite;
+}
+
+.client-track img{
+  height:60px;
+  
+  opacity:0.8;
+  transition:0.3s;
+}
+
+.client-track img:hover{
+  filter:grayscale(0%);
+  opacity:1;
+  transform:scale(1.1);
+}
+.client-slider:hover .client-track{
+  animation-play-state:paused;
+}
+
+.why-choose{
+  padding:90px 40px;
+  background:#f5f8fb;
+  text-align:center;
+}
+
+.why-choose h2{
+  font-size:32px;
+  color:#6b8e23;
+  margin-bottom:50px;
+}
+
+.why-grid{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.why-box{
+  background:white;
+  padding:35px 25px;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  transition:.4s;
+}
+
+.why-box:hover{
+  transform:translateY(-8px);
+}
+
+.why-box h3{
+  color:#6b8e23;
+  margin-bottom:15px;
+  font-size:20px;
+}
+
+.why-box p{
+  font-size:16px;
+  line-height:1.7;
+}
+
+
+/* Infinite auto scroll */
+@keyframes scroll{
+  0%{
+    transform:translateX(0);
+  }
+  100%{
+    transform:translateX(-50%);
+  }
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .client-track img{
+    height:45px;
+  }
+}
+
+
+/* MOBILE HERO */
+@media(max-width:768px){
+  .hero h1{ font-size:36px; }
+  .hero-content img{ width:100px; }
+}
+/* FOOTER*/
+footer{text-align:center;background:var(--primary);color:#fff;padding:20px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo-area">
+    <img src="Assets/logo.png" alt="Logo">
+    <span class="logo-text">Roopa Enterprises</span>
+  </div>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+
+  <nav id="menu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="products.html">Products</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    
+    <h1>ROOPA ENTERPRISES</h1>
+    <p>Manufacturers of Wooden Crates,Pallets,Plywood Boxes & Industrial Packaging Solutions</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+  <div class="section-title">
+    <h2>About Us</h2>
+  </div>
+  <p>
+    Roopa Enterprises provides high-quality wooden crates,pallets,plywood boxes industrial Packaging solutions 
+  </p>
+  <p>focusing on long-term customer relationships and service excellence.</p>
+  <button class="mybutton" onclick="location.href='about.html'">Know More</button>
+
+</section>
+
+<!-- PRODUCTS -->
+<section class="product-slider reveal" id="products">
+  <div class="section-title">
+    <h2>Our Products</h2>
+  </div>
+<div></div>
+  <div class="slider">
+    
+    <button class="nav prev" onclick="moveSlide(-1)">❮</button>
+
+
+    <div class="slides">
+      <div class="slide" onclick="location.href='products.html'">
+        <img src="Assets/plywood.jpg">
+      </div>
+      <div class="slide" onclick="onclick=location.href='products.html'">
+        <img src="Assets/battery wooden box.jpg">
+      </div>
+     <div class="slide" onclick="onclick=location.href='products.html'">
+        <img src="Assets/two way product.png">
+      </div>
+      <div class="slide" onclick="onclick=location.href='products.html'">
+        <img src="Assets/four way product.png">
+      </div>
+      <div class="slide" onclick="onclick=location.href='products.html'">
+        <img src="Assets/pinewood reaper.jpg">
+      </div>
+    </div>
+
+    <button class="nav next" onclick="moveSlide(1)">❯</button>
+    
+
+  </div>
+</section>
+
+
+
+
+
+<section class="clients">
+  <h2>Our Clients</h2>
+
+  <div class="client-slider">
+    <div class="client-track">
+      <!-- First set -->
+      <img src="Assets/client 1.png">
+      <img src="Assets/client 2.png">
+      <img src="Assets/client 3.png">
+      <img src="Assets/client 4.png">
+      <img src="Assets/client 5.png">
+
+      <!-- Duplicate set -->
+      <img src="Assets/client 1.png">
+      <img src="Assets/client 2.png">
+      <img src="Assets/client 3.png">
+      <img src="Assets/client 4.png">
+      <img src="Assets/client 5.png">
+    </div>
+  </div>
+</section>
+<!--choose us why-->
+<section class="why-choose">
+  <h2>Why Choose Roopa Enterprises</h2>
+
+  <div class="why-grid">
+    <div class="why-box">
+      <h3>Trusted Manufacturer</h3>
+      <p>
+        Roopa Enterprises is a reliable manufacturing partner for plywood boxes, wooden crates, reapers, and pallets, backed by years of proven industry experience and customer trust.
+      </p>
+    </div>
+
+    <div class="why-box">
+      <h3>Premium Raw Materials</h3>
+      <p>
+        We use export-quality plywood and pinewood reapers to ensure maximum strength, durability, and long-lasting performance for industrial and logistics applications.
+      </p>
+    </div>
+
+    <div class="why-box">
+      <h3>In-House Production & Quality</h3>
+      <p>
+       All processes including cutting, assembling, nailing, clamping, and finishing are handled in-house, ensuring consistent quality control at every stage of manufacturing.
+      </p>
+    </div>
+
+    <div class="why-box">
+      <h3>Custom Solutions & Value</h3>
+      <p>
+        We manufacture products in any size, load capacity, and design as per customer requirements, offering competitive factory pricing with no middlemen involvement.
+      </p>
+    </div>
+  </div>
+</section>
+<!-- CONTACT -->
+<section class="contact reveal" id="contact">
+  <div class="section-title">
+    <h2>Contact Us</h2>
+  </div>
+  <a href="tel:+91 9944352203">📞 +91 98765 43210: 📞 +91 98947 37570</a>
+  <a href="mailto:roopaenterprises@gmail.com">📧 roopaenterprises@gmail.com</a>
+</section>
+
+
+<!--FOOTER-->
+<footer>
+  © 2025 Roopa Enterprises. All Rights Reserved.
+</footer>
+
+<script>
+/* HAMBURGER */
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("active");
+  document.querySelector(".hamburger").classList.toggle("active");
+}
+
+/* SLIDER */
+let index=0;
+function moveSlide(step){
+  const slides=document.querySelector('.slides');
+  const total=document.querySelectorAll('.slide').length;
+  index=(index+step+total)%total;
+  slides.style.transform=`translateX(-${index*100}%)`;
+}
+
+/* POPUP */
+function openPopup(title,text){
+  popupTitle.innerText=title;
+  popupText.innerText=text;
+  popup.style.display='flex';
+}
+function closePopup(){
+  popup.style.display='none';
+}
+
+/* SCROLL REVEAL */
+window.addEventListener('scroll',()=>{
+  document.querySelectorAll('.reveal').forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight-100){
+      el.classList.add('active');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
